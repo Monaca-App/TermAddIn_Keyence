@@ -17,7 +17,7 @@
 
 **TermAddIn_Keyence** は、Excel 総合通信アドイン **TermAddIn** 上で動作する ** キーエンス（KEYENCE）製 PLC（KV-8000 / KV-7500 / KV-7300 / KV-5500 / KV-5000 / KV-3000 / KV-1000 / KV-Nano シリーズ）向け KV 上位リンク通信専用エクステンション（機能ドメイン単一 DLL）** です。
 
-KV シリーズの内蔵 Ethernet ポート・Ethernet ユニット（KV-EP21V / KV-LE21V 等）・RS-232C シリアルポートと、 **Ethernet TCP / UDP 上位リンク（標準ポート 8501） ** および **RS-232C シリアル上位リンク（`CR` / `CQ` セッション自動送出対応）** を用いてダイレクトに交信します。
+KV シリーズの内蔵 Ethernet ポート・Ethernet ユニット（KV-EP21V / KV-LE21V 等）・RS-232C シリアルポートと、 **Ethernet TCP / UDP 上位リンク（標準ポート 8501・IPv4 / IPv6 デュアルスタック標準対応）** および **RS-232C シリアル上位リンク（`CR` / `CQ` セッション自動送出対応）** を用いてダイレクトに交信します。
 
 VBA マクロを一切記述することなく、 **標準の `.xlsx`（マクロ無効ブック）形式のままで KV 各種データメモリ・リレー（DM, EM, FM, ZF, W, TM, Z, R, MR, LR, CR, B 等）の一括読出・一括書込、および任意上位リンクコマンド送受信** を高速・安全に実行できます。
 
@@ -149,6 +149,7 @@ Ethernet TCP 上位リンクを用いた KV データメモリ（`DM100`〜`DM10
 ```csv
 ; 1. KEYENCE KV 上位リンク通信回線をオープン（TCP/IP, Port 8501）
 ,SEQUENCE, 010, Kv_Open, "192.168.0.10", "8501", "TCP"
+; ※ IPv6 接続時は "::1" / "[::1]" / "fe80::1%12" やポート併記 "[::1]:8501" にも対応
 ; 2. DM100 から 2 ワード一括読出を実行（10進形式）
 ,SEQUENCE, 020, Kv_ReadWord, "DM100", 2, "PLC_DM100", "DEC"
 ; 3. 通信回線をクローズして終了
@@ -156,10 +157,12 @@ Ethernet TCP 上位リンクを用いた KV データメモリ（`DM100`〜`DM10
 ,SEQUENCE, 040, Exit
 ```
 
-### 同梱サンプルマクロ・AI自動生成プロンプト集
-Ethernet（TCP/UDP）および RS-232C シリアル上位リンクに対応した動作確認用マクロスクリプト（CSV）および AI 自動生成プロンプトが **`Sample/Keyence/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Keyence\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
+### 同梱サンプル資材（マクロ・Excel ブック・TermEmulator プロファイル・AI自動生成プロンプト）
+Ethernet（TCP/UDP）および RS-232C シリアル上位リンクに対応した動作確認用マクロスクリプト（CSV）、実行用 Excel ブック（`.xlsx`）、`TermEmulator` 仮想 PLC プロファイル（`.temu.xml`）、および AI 自動生成プロンプトが **`Sample/Keyence/`** に収録されています（インストール時には `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\Keyence\` へ配置され、デスクトップの `Monaca\Sample` ショートカットから参照できます）。
 
 * **[`Sample/Keyence/Keyence_KV.csv`](./Sample/Keyence/Keyence_KV.csv)**: KEYENCE KV 上位リンク汎用マクロスクリプトサンプル
+* **[`Sample/Keyence/Keyence_KV.xlsx`](./Sample/Keyence/Keyence_KV.xlsx)**: KEYENCE KV 上位リンク 実行用 Excel サンプルブック（`Sheet1`＋`使い方`）
+* **[`Sample/Keyence/Keyence_KV.temu.xml`](./Sample/Keyence/Keyence_KV.temu.xml)**: KEYENCE KV 上位リンク `TermEmulator` 仮想 PLC プロファイル
 * **[`Sample/Keyence/Keyence_KV_prompt.md`](./Sample/Keyence/Keyence_KV_prompt.md)**: KEYENCE KV 上位リンク用マクロスクリプト AI 自動生成プロンプト
 
 ---
@@ -178,7 +181,7 @@ Ethernet（TCP/UDP）および RS-232C シリアル上位リンクに対応し�
 | **週額サブスクリプション**<br>週単位で手軽に利用できるプランです。短期評価や単発テストにおすすめです。 | **¥1,500** / 週 | [👉 週額プランに申し込む](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=keyence) |
 
 * ※ **ライセンスファイル名**: `TermAddIn_Keyence.License`
-* ※ **配置先**: `%USERPROFILE%\Desktop\Monaca\TermAddIn_Keyence.License`（設定ファイル `Setting.xml` と同階層）
+* ※ **推奨配置先**: `%USERPROFILE%\Desktop\Monaca\License\TermAddIn_Keyence.License`（デスクトップ上の `Monaca` フォルダ内の `License` フォルダへ配置。フォルダが無い場合は新規作成してください。従来の `%USERPROFILE%\Desktop\Monaca\` 直下でも互換認識されます）
 * ※ **ライセンス形態**: 1 ユーザー / 1 PC（ノードロック方式：`PC名` および `ログインユーザー名` に紐づけ）
 
 ---

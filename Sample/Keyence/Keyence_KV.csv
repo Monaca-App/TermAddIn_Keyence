@@ -8,20 +8,23 @@ TITLE, "キーエンスPLCデータ収集 (KEYENCE KV 上位リンク)"
 ; ------------------------------------------------------------------------------
 ; コマンド定義: PORT_OPEN (通信ポート接続)
 ; ------------------------------------------------------------------------------
-COMMAND, "PORT_OPEN"
-,PARAM, PROTOCOL, List, "通信プロトコル(空欄=プロパティ)", "", "TCP", "UDP", "Serial"
-,PARAM, ENDPOINT, List, "接続先IP/COM(空欄=プロパティ)", "", "127.0.0.1", "192.168.0.10", "COM10"
-,PARAM, PORT_OPT, List, "ポート/条件(空欄=プロパティ)", "", "8501", "9600,E,8,1"
-,PARAM, DATA_SUFFIX, List, "既定データ形式(空欄=プロパティ)", "", ".U", ".S", ".H", ".D", ".L"
-,PARAM, AUTO_CR_CQ, List, "シリアルCR/CQ自動送出(空欄=プロパティ)", "", "ON", "OFF"
+COMMAND, "KV_PORT_OPEN"
+,PARAM, PROTOCOL, List, "通信プロトコル", "", "TCP", "UDP", "Serial"
+,PARAM, ENDPOINT, List, "接続先IP/COM", "", "127.0.0.1", "192.168.0.10", "COM10", "::1"
+,PARAM, PORT_OPT, List, "ポート/条件", "", "8501", "シリアル標準"
+,PARAM, DATA_SUFFIX, List, "既定データ形式", "", ".U", ".S", ".H", ".D", ".L"
+,PARAM, AUTO_CR_CQ, List, "シリアルCR/CQ自動送出", "", "ON", "OFF"
 ,SEQUENCE, 10, Kv_Mode, "$PROTOCOL$", "$DATA_SUFFIX$", "$AUTO_CR_CQ$"
-,SEQUENCE, 20, Kv_Open, "$ENDPOINT$", "$PORT_OPT$", "$PROTOCOL$"
-,SEQUENCE, 30, Exit
+,SEQUENCE, 20, Judge, EQU, "$PORT_OPT$", "シリアル標準", #OPEN_NORMAL#
+,SEQUENCE, 22, Kv_Open, "$ENDPOINT$", "9600,E,8,1", "$PROTOCOL$"
+,SEQUENCE, 24, Jump, #OPEN_DONE#
+,SEQUENCE, #OPEN_NORMAL#, Kv_Open, "$ENDPOINT$", "$PORT_OPT$", "$PROTOCOL$"
+,SEQUENCE, #OPEN_DONE#, Exit
 
 ; ------------------------------------------------------------------------------
 ; コマンド定義: READ_START (読み出し開始・初期確認)
 ; ------------------------------------------------------------------------------
-COMMAND, "READ_START", ON
+COMMAND, "KV_READ_START", ON
 ,PARAM, DEV_TYPE, List, "デバイス種別", "DM", "EM", "FM", "ZF", "W", "TM"
 ,PARAM, ADDR_STATUS, Text, "状態確認アドレス", "100"
 ,PARAM, ADDR_CTRL, Text, "制御コマンドアドレス", "101"
@@ -37,15 +40,24 @@ COMMAND, "READ_START", ON
 ; ------------------------------------------------------------------------------
 ; コマンド定義: NUM_READ (数値データ読み出し)
 ; ------------------------------------------------------------------------------
-COMMAND, "NUM_READ", "RESULT_DATA"
+COMMAND, "KV_NUM_READ", "RESULT_DATA"
 ,PARAM, DEV_TYPE, List, "デバイス種別", "DM", "EM", "FM", "ZF", "W", "TM"
 ,PARAM, DEV_ADDR, Text, "読出デバイス番号", "200"
 ,PARAM, POINTS, Text, "読出点数", "1"
 ,PARAM, ADDR_CTRL, Text, "復旧制御アドレス", "101"
 ,PARAM, VAL_RECOVERY, Text, "復旧制御設定値", "2"
+,PARAM, OUT_RADIX, List, "出力基数", "DEC", "HEX"
+,PARAM, TIMESTAMP_EN, List, "タイムスタンプ付加", "false", "true"
 ,PARAM, RESULT_DATA, Range, "読出データ結果", ""
-,SEQUENCE, #RETRY#, Kv_ReadWord, "$DEV_TYPE$$DEV_ADDR$", "$POINTS$", "RESULT_DATA", "DEC"
-,SEQUENCE, 20, Judge, NEQ, "$RESULT_DATA$", "ERROR_TIMEOUT", #RETRY_FAIL#
+,PARAM, RAW_VAL, Work, "受信ワーク値", ""
+,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, #RETRY#, Kv_ReadWord, "$DEV_TYPE$$DEV_ADDR$", "$POINTS$", "RAW_VAL", "$OUT_RADIX$"
+,SEQUENCE, 20, Judge, NEQ, "$RAW_VAL$", "ERROR_TIMEOUT", #RETRY_FAIL#
+,SEQUENCE, 22, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 24, Set_Data, "RESULT_DATA", "[ %s %s ] R:%s", "%s, %s, %s"
+,SEQUENCE, 26, Jump, #FINISH#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%s", "%s"
+,SEQUENCE, #FINISH#, Time_Stamp, false
 ,SEQUENCE, 30, Exit
 ,SEQUENCE, #RETRY_FAIL#, Kv_WriteWord, "$DEV_TYPE$$ADDR_CTRL$", "$VAL_RECOVERY$"
 ,SEQUENCE, 50, Jump, #RETRY#
@@ -53,28 +65,44 @@ COMMAND, "NUM_READ", "RESULT_DATA"
 ; ------------------------------------------------------------------------------
 ; コマンド定義: REG_READ (データメモリHEX一括読み出し)
 ; ------------------------------------------------------------------------------
-COMMAND, "REG_READ", "RESULT_DATA"
+COMMAND, "KV_REG_READ", "RESULT_DATA"
 ,PARAM, DEV_TYPE, List, "デバイス種別", "DM", "EM", "FM", "ZF", "W", "TM"
 ,PARAM, DEV_ADDR, Text, "読出デバイス番号", "200"
 ,PARAM, POINTS, Text, "読出点数", "2"
+,PARAM, TIMESTAMP_EN, List, "タイムスタンプ付加", "false", "true"
 ,PARAM, RESULT_DATA, Range, "メモリHEXデータ", ""
-,SEQUENCE, 10, Kv_ReadWord, "$DEV_TYPE$$DEV_ADDR$", "$POINTS$", "RESULT_DATA", "HEX"
+,PARAM, RAW_VAL, Work, "受信ワーク値", ""
+,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 10, Kv_ReadWord, "$DEV_TYPE$$DEV_ADDR$", "$POINTS$", "RAW_VAL", "HEX"
+,SEQUENCE, 12, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 14, Set_Data, "RESULT_DATA", "[ %s %s ] R:%s", "%s, %s, %s"
+,SEQUENCE, 16, Jump, #FINISH#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%s", "%s"
+,SEQUENCE, #FINISH#, Time_Stamp, false
 ,SEQUENCE, 20, Exit
 
 ; ------------------------------------------------------------------------------
 ; コマンド定義: BIT_CHECK (内部補助リレー状態確認)
 ; ------------------------------------------------------------------------------
-COMMAND, "BIT_CHECK", "BIT_STATUS"
+COMMAND, "KV_BIT_CHECK", "BIT_STATUS"
 ,PARAM, BIT_DEV, Text, "監視先頭リレー", "MR100"
 ,PARAM, BIT_POINTS, Text, "読出リレー点数", "4"
+,PARAM, TIMESTAMP_EN, List, "タイムスタンプ付加", "false", "true"
 ,PARAM, BIT_STATUS, Range, "リレー状態結果", ""
-,SEQUENCE, 10, Kv_ReadBit, "$BIT_DEV$", "$BIT_POINTS$", "BIT_STATUS"
+,PARAM, RAW_VAL, Work, "受信ワーク値", ""
+,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 10, Kv_ReadBit, "$BIT_DEV$", "$BIT_POINTS$", "RAW_VAL"
+,SEQUENCE, 12, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 14, Set_Data, "BIT_STATUS", "[ %s %s ] R:%s", "%s, %s, %s"
+,SEQUENCE, 16, Jump, #FINISH#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "BIT_STATUS", "R:%s", "%s"
+,SEQUENCE, #FINISH#, Time_Stamp, false
 ,SEQUENCE, 20, Exit
 
 ; ------------------------------------------------------------------------------
 ; コマンド定義: PORT_CLOSE (通信ポート切断)
 ; ------------------------------------------------------------------------------
-COMMAND, "PORT_CLOSE"
+COMMAND, "KV_PORT_CLOSE"
 ,PARAM, DEV_TYPE, List, "デバイス種別", "DM", "EM", "FM", "ZF", "W", "TM"
 ,PARAM, ADDR_CTRL, Text, "制御コマンドアドレス", "101"
 ,PARAM, VAL_RESET, Text, "復旧初期設定値", "0"
