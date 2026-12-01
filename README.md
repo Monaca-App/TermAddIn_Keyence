@@ -43,6 +43,17 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 ---
 
+## 🖥️ GUI 画面の構成と操作方法
+
+TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「KEYENCE KV」タブ** が表示されます。
+
+![TermAddIn_Keyence 通信設定画面](./Manual/Keyence/images/term_properties_keyence.svg)
+
+* **上位リンク接続設定**: 通信方式（TCP / UDP / シリアル）、KV 本体の IP アドレス（IPv4 / IPv6 対応）・ポート番号（既定 `8501`）、およびシリアル接続時の COM ポート条件を設定します。
+* **タイムアウト・仮想 PLC 検証**: 応答待ちタイムアウトやデータ形式を設定し、`TermEmulator` の KEYENCE KV 仮想スレーブとも直結検証できます。
+* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Keyence アドイン取扱説明書](./Manual/Keyence/Keyence取扱説明書.Md)** を参照してください。
+
+---
 ## 🔌 提供コマンド一覧（全 9 コマンド）
 
 各コマンドの詳細な構文・パラメータ仕様・記述例は、以下の個別リファレンスをご参照ください。
