@@ -47,11 +47,11 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「KEYENCE KV」タブ** が表示されます。
 
-![TermAddIn_Keyence 通信設定画面](https://github.com/Monaca-App/TermAddIn/raw/main/Manual/Keyence/images/term_properties_keyence.svg)
+![TermAddIn_Keyence 通信設定画面](./Manual/Keyence/images/term_properties_keyence.svg)
 
 * **上位リンク接続設定**: 通信方式（TCP / UDP / シリアル）、KV 本体の IP アドレス（IPv4 / IPv6 対応）・ポート番号（既定 `8501`）、およびシリアル接続時の COM ポート条件を設定します。
 * **タイムアウト・仮想 PLC 検証**: 応答待ちタイムアウトやデータ形式を設定し、`TermEmulator` の KEYENCE KV 仮想スレーブとも直結検証できます。
-* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Keyence アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Keyence/Keyence取扱説明書.Md)** を参照してください。
+* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[Keyence アドイン取扱説明書](./Manual/Keyence/Keyence取扱説明書.Md)** を参照してください。
 
 ---
 ## 🔌 提供コマンド一覧（全 9 コマンド）
@@ -62,25 +62,25 @@ TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections
 
 | コマンド名 | 構文概要 | 主な役割・用途 | 詳細マニュアル |
 | :--- | :--- | :--- | :---: |
-| **`Kv_Open`** | `Kv_Open, "[Endpoint]", "[PortOrOption]", "[Protocol]"` | KV 上位リンク回線（TCP/UDP 8501 または Serial）を開設 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Keyence/Kv_Open.Md) |
-| **`Kv_Close`** | `Kv_Close` | 通信回線を安全に切断（Serial 時は `CQ` 自動送出可） | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Keyence/Kv_Close.Md) |
-| **`Kv_Mode`** | `Kv_Mode, "[Protocol]", "[DataSuffix]", "[AutoSession]"` | トランスポート方式・既定データサフィックス・自動 `CR`/`CQ` 設定 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Keyence/Kv_Mode.Md) |
+| **`Kv_Open`** | `Kv_Open, "[Endpoint]", "[PortOrOption]", "[Protocol]"` | KV 上位リンク回線（TCP/UDP 8501 または Serial）を開設 | [詳細説明](./Manual/Keyence/Kv_Open.Md) |
+| **`Kv_Close`** | `Kv_Close` | 通信回線を安全に切断（Serial 時は `CQ` 自動送出可） | [詳細説明](./Manual/Keyence/Kv_Close.Md) |
+| **`Kv_Mode`** | `Kv_Mode, "[Protocol]", "[DataSuffix]", "[AutoSession]"` | トランスポート方式・既定データサフィックス・自動 `CR`/`CQ` 設定 | [詳細説明](./Manual/Keyence/Kv_Mode.Md) |
 
 ### デバイスアクセス・高水準コマンド（4 コマンド）
 
 | コマンド名 | 構文概要 | 主な役割・用途 | 詳細マニュアル |
 | :--- | :--- | :--- | :---: |
-| **`Kv_ReadWord`** | `Kv_ReadWord, "[Device]", [Points], "[DestKey]", "[Format]"` | ワードデバイス読出（`RD` / `RDS`） | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Keyence/Kv_ReadWord.Md) |
-| **`Kv_WriteWord`** | `Kv_WriteWord, "[Device]", "[Values]"` | ワードデバイス書込（`WR` / `WRS`、`OK` 応答検証） | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Keyence/Kv_WriteWord.Md) |
-| **`Kv_ReadBit`** | `Kv_ReadBit, "[Device]", [Points], "[DestKey]"` | リレー／ビット状態読出（`RD` / `RDS`） | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Keyence/Kv_ReadBit.Md) |
-| **`Kv_WriteBit`** | `Kv_WriteBit, "[Device]", "[Values]"` | リレー／ビット書込（1点 `ST`/`RS`、複数点 `WRS`） | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Keyence/Kv_WriteBit.Md) |
+| **`Kv_ReadWord`** | `Kv_ReadWord, "[Device]", [Points], "[DestKey]", "[Format]"` | ワードデバイス読出（`RD` / `RDS`） | [詳細説明](./Manual/Keyence/Kv_ReadWord.Md) |
+| **`Kv_WriteWord`** | `Kv_WriteWord, "[Device]", "[Values]"` | ワードデバイス書込（`WR` / `WRS`、`OK` 応答検証） | [詳細説明](./Manual/Keyence/Kv_WriteWord.Md) |
+| **`Kv_ReadBit`** | `Kv_ReadBit, "[Device]", [Points], "[DestKey]"` | リレー／ビット状態読出（`RD` / `RDS`） | [詳細説明](./Manual/Keyence/Kv_ReadBit.Md) |
+| **`Kv_WriteBit`** | `Kv_WriteBit, "[Device]", "[Values]"` | リレー／ビット書込（1点 `ST`/`RS`、複数点 `WRS`） | [詳細説明](./Manual/Keyence/Kv_WriteBit.Md) |
 
 ### 汎用上位リンク送受信コマンド（2 コマンド）
 
 | コマンド名 | 構文概要 | 主な役割・用途 | 詳細マニュアル |
 | :--- | :--- | :--- | :---: |
-| **`Kv_Send`** | `Kv_Send, "[Command]"` | 任意の KV 上位リンク ASCII コマンド（`?K`, `?M` 等）を送信 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Keyence/Kv_Send.Md) |
-| **`Kv_Receive`** | `Kv_Receive, "[DestKey]", "[Format]"` | 上位リンク応答を受信・`E0`〜`E6` エラー検証後にデータ抽出 | [詳細説明](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/Keyence/Kv_Receive.Md) |
+| **`Kv_Send`** | `Kv_Send, "[Command]"` | 任意の KV 上位リンク ASCII コマンド（`?K`, `?M` 等）を送信 | [詳細説明](./Manual/Keyence/Kv_Send.Md) |
+| **`Kv_Receive`** | `Kv_Receive, "[DestKey]", "[Format]"` | 上位リンク応答を受信・`E0`〜`E6` エラー検証後にデータ抽出 | [詳細説明](./Manual/Keyence/Kv_Receive.Md) |
 
 ---
 
