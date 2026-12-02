@@ -15,7 +15,7 @@
 
 ## 📖 概要
 
-**TermAddIn_Keyence** は、Excel 総合通信アドイン **TermAddIn** 上で動作する ** キーエンス（KEYENCE）製 PLC（KV-8000 / KV-7500 / KV-7300 / KV-5500 / KV-5000 / KV-3000 / KV-1000 / KV-Nano シリーズ）向け KV 上位リンク通信専用エクステンション（機能ドメイン単一 DLL）** です。
+**TermAddIn_Keyence** は、Excel 総合通信アドイン **TermAddIn** 上で動作する **キーエンス（KEYENCE）製 PLC（KV-8000 / KV-7500 / KV-7300 / KV-5500 / KV-5000 / KV-3000 / KV-1000 / KV-Nano シリーズ）向け KV 上位リンク通信専用エクステンション（機能ドメイン単一 DLL）** です。
 
 KV シリーズの内蔵 Ethernet ポート・Ethernet ユニット（KV-EP21V / KV-LE21V 等）・RS-232C シリアルポートと、 **Ethernet TCP / UDP 上位リンク（標準ポート 8501・IPv4 / IPv6 デュアルスタック標準対応）** および **RS-232C シリアル上位リンク（`CR` / `CQ` セッション自動送出対応）** を用いてダイレクトに交信します。
 
@@ -45,7 +45,7 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 ## 🖥️ GUI 画面の構成と操作方法
 
-TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「KEYENCE KV」タブ** が表示されます。
+TermAddIn メイン画面の **[通信モード(M)]** で **KEYENCE KV 上位リンク** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「KEYENCE KV」タブ** が表示されます。
 
 ![TermAddIn_Keyence 通信設定画面](./Manual/Keyence/images/term_properties_keyence.svg)
 
