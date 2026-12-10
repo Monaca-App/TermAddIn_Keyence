@@ -14,6 +14,7 @@ COMMAND, "KV_PORT_OPEN"
 ,PARAM, PORT_OPT, List, "ポート/条件", "", "8501", "シリアル標準"
 ,PARAM, DATA_SUFFIX, List, "既定データ形式", "", ".U", ".S", ".H", ".D", ".L"
 ,PARAM, AUTO_CR_CQ, List, "シリアルCR/CQ自動送出", "", "ON", "OFF"
+
 ,SEQUENCE, 10, Kv_Mode, "$PROTOCOL$", "$DATA_SUFFIX$", "$AUTO_CR_CQ$"
 ,SEQUENCE, 20, Judge, EQU, "$PORT_OPT$", "シリアル標準", #OPEN_NORMAL#
 ,SEQUENCE, 22, Kv_Open, "$ENDPOINT$", "9600,E,8,1", "$PROTOCOL$"
@@ -31,6 +32,7 @@ COMMAND, "KV_READ_START", ON
 ,PARAM, POINTS, Text, "アクセス点数", "1"
 ,PARAM, VAL_INIT_CTRL, Text, "開始要求設定値", "1"
 ,PARAM, STATUS, Work, "判定結果", ""
+
 ,SEQUENCE, 10, Kv_ReadWord, "$DEV_TYPE$$ADDR_STATUS$", "$POINTS$", "STATUS", "DEC"
 ,SEQUENCE, 20, Judge, EQU, "$STATUS$", "0", #ERR_EXIT#
 ,SEQUENCE, 30, Kv_WriteWord, "$DEV_TYPE$$ADDR_CTRL$", "$VAL_INIT_CTRL$"
@@ -53,6 +55,7 @@ COMMAND, "KV_NUM_READ", "RESULT_DATA"
 ,PARAM, RESULT_DATA, Range, "読出データ結果", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
 ,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 6, Param_Set, "KV_NUM_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #RETRY#, Kv_ReadWord, "$DEV_TYPE$$DEV_ADDR$", "$POINTS$", "RAW_VAL", "$OUT_RADIX$"
@@ -83,6 +86,7 @@ COMMAND, "KV_REG_READ", "RESULT_DATA"
 ,PARAM, RESULT_DATA, Range, "メモリHEXデータ", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
 ,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 6, Param_Set, "KV_REG_READ", "0", "LOOP_CNT"
 ,SEQUENCE, #LOOP_START#, Kv_ReadWord, "$DEV_TYPE$$DEV_ADDR$", "$POINTS$", "RAW_VAL", "HEX"
@@ -109,6 +113,7 @@ COMMAND, "KV_BIT_CHECK", "BIT_STATUS"
 ,PARAM, BIT_STATUS, Range, "リレー状態結果", ""
 ,PARAM, RAW_VAL, Work, "受信ワーク値", ""
 ,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 5, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 6, Param_Set, "KV_BIT_CHECK", "0", "LOOP_CNT"
 ,SEQUENCE, #LOOP_START#, Kv_ReadBit, "$BIT_DEV$", "$BIT_POINTS$", "RAW_VAL"
@@ -130,6 +135,7 @@ COMMAND, "KV_PORT_CLOSE"
 ,PARAM, DEV_TYPE, List, "デバイス種別", "DM", "EM", "FM", "ZF", "W", "TM"
 ,PARAM, ADDR_CTRL, Text, "制御コマンドアドレス", "101"
 ,PARAM, VAL_RESET, Text, "復旧初期設定値", "0"
+
 ,SEQUENCE, 10, Kv_WriteWord, "$DEV_TYPE$$ADDR_CTRL$", "$VAL_RESET$"
 ,SEQUENCE, 20, Kv_Close
 ,SEQUENCE, 30, Exit
